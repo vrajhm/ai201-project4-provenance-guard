@@ -308,6 +308,22 @@ def health():
     return jsonify({"status": "ok", "service": "provenance-guard"})
 
 
+@app.get("/")
+def index():
+    return jsonify(
+        {
+            "service": "provenance-guard",
+            "message": "Provenance Guard API is running.",
+            "endpoints": {
+                "health": "GET /health",
+                "submit": "POST /submit",
+                "appeal": "POST /appeal",
+                "log": "GET /log",
+            },
+        }
+    )
+
+
 @app.post("/submit")
 @submit_limit
 def submit():
