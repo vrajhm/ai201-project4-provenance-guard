@@ -88,7 +88,7 @@ Thresholds:
 | `<= 0.28` | `likely_human` | `1 - ai_likelihood` | High-confidence human |
 | `0.29` to `0.77` | `uncertain` | `1 - abs(ai_likelihood - 0.5) * 2` | Uncertain |
 
-A confidence near `0.5` means the system is least sure and should avoid a strong claim. A `0.6` score means the system has weak evidence and should use the uncertain label rather than pushing the content into a binary category.
+An AI likelihood near `0.5` means the system is least able to separate AI from human authorship, so the final attribution should be `uncertain`. In that uncertain band, the returned confidence means confidence in the mixed-signal decision, not confidence that the text is AI-generated.
 
 ## Transparency Label Design
 

@@ -32,6 +32,7 @@ See [planning.md](planning.md) for the full ASCII architecture diagram and imple
 
 | Endpoint | Purpose |
 | --- | --- |
+| `GET /` | Shows a small JSON landing response with available endpoints. |
 | `GET /health` | Confirms the service is running. |
 | `POST /submit` | Classifies submitted text and returns attribution, confidence, label, and signal details. |
 | `POST /appeal` | Records creator reasoning and marks content as `under_review`. |
@@ -196,7 +197,7 @@ python3 -c "import app; print(sorted(rule.rule for rule in app.app.url_map.iter_
 Observed routes:
 
 ```text
-['/appeal', '/health', '/log', '/static/<path:filename>', '/submit']
+['/', '/appeal', '/health', '/log', '/static/<path:filename>', '/submit']
 ```
 
 End-to-end local check:
